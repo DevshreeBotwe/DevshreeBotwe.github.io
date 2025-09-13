@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Devshree Botwe — Portfolio</title>
+  <meta name="description" content="Personal website for Devshree Botwe — projects, experience, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #11151c;
+      --text: #e8ecf1;
+      --muted: #b7c0cc;
+      --accent: #7c5cff;
+      --accent-2: #2dd4bf;
+      --ring: 0 0 0 .25rem rgba(124,92,255,.35);
+    }
+    :root.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0b1220;
+      --muted: #475569;
+      --accent: #5b3df5;
+      --accent-2: #0ea5e9;
+      --ring: 0 0 0 .25rem rgba(14,165,233,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg), transparent 35%);
+      border-bottom: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: .9rem 0; }
+    .brand { font-weight: 800; letter-spacing: .5px; }
+    .brand .dot { color: var(--accent); }
+    nav ul { list-style:none; display:flex; gap: 1.2rem; padding:0; margin:0; }
+    nav a { opacity:.8; padding:.4rem .6rem; border-radius:.6rem; }
+    nav a.active, nav a:hover { opacity:1; background: color-mix(in oklab, var(--accent), transparent 85%); }
+    .btn {
+      display:inline-flex; align-items:center; gap:.5rem; padding:.6rem .9rem; border-radius:.8rem;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; border:0; cursor:pointer;
+      font-weight:600; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .ghost { background: transparent; color: var(--text); border:1px solid color-mix(in oklab, var(--text), transparent 80%); }
+    .controls { display:flex; gap:.6rem; align-items:center; }
+    /* Hero */
+    .hero { padding: 6rem 0 4rem; display:grid; grid-template-columns: 1.2fr .8fr; gap:2rem; align-items:center; }
+    .hero h1 { font-size: clamp(2rem, 4vw + 1rem, 3.5rem); line-height:1.1; margin:0 0 1rem; }
+    .hero p { color: var(--muted); font-size: clamp(1rem, .5vw + .95rem, 1.125rem); margin: 0 0 1.2rem; }
+    .card {
+      background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 0%), color-mix(in oklab, var(--card), transparent 0%));
+      border: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+      border-radius: 1.2rem; padding: 1.2rem; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    }
+    .tag { font-size:.8rem; color: var(--accent-2); background: color-mix(in oklab, var(--accent-2), transparent 90%); padding:.25rem .5rem; border-radius:.5rem; }
+    /* Sections */
+    section { padding: 4rem 0; }
+    section h2 { font-size: 1.6rem; margin: 0 0 1.2rem; }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 12; }
+    .col-12 { grid-column: span 12; }
+    .project { display:flex; flex-direction:column; gap:.6rem; }
+    .project img { width:100%; aspect-ratio: 16/10; object-fit: cover; border-radius:.8rem; border:1px solid color-mix(in oklab, var(--text), transparent 90%); }
+    .project h3 { margin:.2rem 0; font-size: 1.05rem; }
+    .project p { margin:0; color: var(--muted); font-size:.95rem; }
+    .badges { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .badge { font-size:.75rem; padding:.25rem .5rem; border-radius:.5rem; border:1px dashed color-mix(in oklab, var(--text), transparent 75%); opacity:.9; }
+    /* Contact */
+    form { display:grid; gap:.8rem; }
+    input, textarea { width:100%; padding:.8rem 1rem; border-radius:.8rem; background: var(--card); color: var(--text);
+      border:1px solid color-mix(in oklab, var(--text), transparent 85%);
+    }
+    input:focus, textarea:focus { outline: none; box-shadow: var(--ring); border-color: color-mix(in oklab, var(--accent), transparent 30%); }
+    textarea { min-height: 120px; }
+    /* Footer */
+    footer { padding: 2rem 0 4rem; color: var(--muted); text-align:center; }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .col-4, .col-6 { grid-column: span 12; }
+    }
+    /* Experience accordion */
+    .exp { list-style: none; padding: 0; margin: 0; }
+    .exp details {
+    border: 1px solid color-mix(in oklab, var(--text), transparent 85%);
+    background: var(--card);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.9rem;
+    }
+    .exp summary {
+    cursor: pointer;
+    list-style: none;          /* hide default marker */
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 600;
+    }
+    .exp summary::-webkit-details-marker { display: none; }  /* Safari/Chrome marker */
+
+    .exp .toggle {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: .5rem;
+    border: 1px solid color-mix(in oklab, var(--text), transparent 80%);
+    font-weight: 800;
+    line-height: 1;
+    }
+    details[open] .toggle { /* show minus when open */
+    content: "–";
+    }
+    .exp summary .title { flex: 1; }
+
+    /* plus/minus via data attr */
+    .toggle::before { content: "+"; }
+    details[open] .toggle::before { content: "–"; }
+
+    /* body text */
+    .exp .body { color: var(--muted); margin-top: .6rem; line-height: 1.6; }
+
+  </style>
+   <style>
+    .hero h1 {
+      font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Devshree Botwe <span class="dot">.</span></div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <button class="ghost" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">Product Analyst · Data Driven · Innovative · Impactful </span>
+        <p>  
+
+       </p>
+        <h1>Hi, I'm Devshree. I turn data into decisions and ideas into reality.</h1>
+        <p>
+         
+        <span style="display:block; margin:.7rem 0 1.2rem; color:var(--accent-2); font-weight:600;">
+            Scroll on to learn more! 👇
+        </span>
+        </p>
+      </div>
+       <div style="display:flex; justify-content:center; align-items:center;">
+        <img src="IMG_3257.jpeg" 
+            alt="Devshree Botwe portrait" 
+            style="max-width:320px; width:100%; border-radius:1.2rem; box-shadow:0 6px 24px rgba(0,0,0,.18); border:2px solid var(--accent); background:var(--card);" />
+       </div>
+      
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="grid">
+        <div class="col-6">
+          <div class="card">
+            <p>
+              I have a B.S. in Computer Science from Rutgers University. I am passionate about using data to drive business decisions and improve user experiences.
+            <p>
+              I work with SQL and Python in softwares such as Snowflake. I also create dashboards using Power BI to automate analytics and support product decisions.
+            </p>
+          </div>
+
+        <div class="col-6">
+            <div class="card">
+            <h3 style="margin:.2rem 0 0">Quick Facts</h3>
+            <ul style="margin:.6rem 0 0 1rem; color: var(--muted);">
+            <li>📍 Based in NJ/NYC area </li>
+            <li>💻 Tools: Python, SQL, Snowflake, Power BI, Tableau</li>
+            <li>📊 Strengths: Data Cleaning, Dashboarding, Data Modeling, Storytelling</li>
+            <li>🎓 Education: B.S. in Computer Science (Magna Cum Laude), Rutgers</li>
+            <li>🤝 Work Style: Collaborative · Problem Solver · Detail-Oriented</li>
+            <li>📚 Learning: Advanced Data Engineering & Web Development</li>
+            <li>☕ Interests: Analytics, pilates, coffee shops</li>
+            </ul>
+         </div>
+        <div class="col-6">
+          <div class="card">
+            <strong>Skills</strong>
+            <div class="badges" style="margin-top:.6rem;">
+              <span class="badge">Python</span><span class="badge">SQL</span>
+              <span class="badge">Snowflake</span><span class="badge">Tableau</span>
+              <span class="badge">Power BI</span>
+              <span class="badge">HTML/CSS</span><span class="badge">JavaScript</span>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="project col-6 card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Code on screen" style="width:220px; height:auto; border-radius:.8rem; border:1px solid color-mix(in oklab, var(--text), transparent 90%);" />
+        <h3 style="font-size:0.95rem; margin-bottom:.3rem;">Data Engineering · NYC Traffic Pipeline (ETL → SQL)</h3>
+        <p style="font-size:0.92rem; margin-bottom:.3rem;">Built a Python ETL processing 50K+ daily records, cleaning and loading into SQL to surface top road segments and borough-level trends.</p>
+        <div class="badges" style="gap:.3rem;"><span class="badge" style="font-size:.7rem; padding:.18rem .4rem;">Python</span><span class="badge" style="font-size:.7rem; padding:.18rem .4rem;">SQL</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+  <h2>Experience</h2>
+  <div class="card">
+    <ul class="exp">
+      <!-- Product Analyst -->
+      <li>
+        <details>
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="title"><strong>Product Analyst · Verisk Analytics</strong> (Feb 2025 – Present)</span>
+          </summary>
+          <div class="body">
+            📊 Improved data accuracy by 30% in Snowflake, enabling reliable analysis and supporting customer retention.<br>
+            🤝 Partner with cross-functional teams to translate business needs into actionable data solutions.<br>
+            📈 Monitor data quality for new product launches and deliver analytics to guide decision-making.
+          </div>
+        </details>
+      </li>
+
+      <!-- Business Analyst Intern -->
+      <li>
+        <details>
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="title"><strong>Business Analyst Intern · Verisk Analytics</strong> (Jun 2024 – Aug 2024)</span>
+          </summary>
+          <div class="body">
+            📊 Built interactive Power BI dashboards to visualize customer order trends and improve service delivery.<br>
+            🛠️ Resolved critical data issues, enhancing the integrity and usability of ProMetrix datasets.
+          </div>
+        </details>
+      </li>
+
+      <!-- Web Development Extern -->
+      <li>
+        <details>
+          <summary>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="title"><strong>Web Development Extern · Rutgers MBS</strong> (Sep 2023 – Dec 2023)</span>
+          </summary>
+          <div class="body">
+            🌐 Collaborated on building a full-stack web app for a nonprofit organization to manage and organize fundraisers.<br>
+            🛠️ Worked on both frontend and backend features using JavaScript, Node.js, and Supabase to support secure payment simulations (Stripe/PayPal).<br>
+            📝 Contributed to frontend UI for user log in authentication, ensuring a smooth and secure user experience.
+          </div>
+        </details>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="card">
+            <form action="https://formspree.io/f/xovnbzaq" method="POST">
+            <label>
+                Name
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="_replyto" required>
+            </label>
+            <label>
+                Message
+                <textarea name="message" required></textarea>
+            </label>
+            <button class="btn" type="submit">Send</button>
+            </form>
+        </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Devshree Botwe · Built with HTML/CSS/JS</div>
+  </footer>
+
+  
+  <script>
+    // Theme toggle (light/dark) with localStorage
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    toggle.textContent = root.classList.contains('light') ? '🌞' : '🌙';
+    toggle.addEventListener('click', () => {
+      root.classList.toggle('light');
+      const isLight = root.classList.contains('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      toggle.textContent = isLight ? '🌞' : '🌙';
+    });
+
+    // Smoothly highlight active section link on scroll
+    const links = [...document.querySelectorAll('nav a')];
+    const ids = links.map(a => a.getAttribute('href'));
+    const sections = ids.map(id => document.querySelector(id));
+    const setActive = () => {
+      const y = window.scrollY + 100; // offset for sticky header
+      let idx = 0;
+      sections.forEach((sec, i) => {
+        if (sec && sec.offsetTop <= y) idx = i;
+      });
+      links.forEach(a => a.classList.remove('active'));
+      links[idx]?.classList.add('active');
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      status.textContent = `Thanks, ${name}! This demo form doesn't send yet.`;
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!--
+  🔧 How to split into files later:
+    - Create /style.css and move <style> content there; link: <link rel="stylesheet" href="style.css">
+    - Create /main.js and move scripts there; link: <script src="main.js" defer></script>
+  -->
+</body>
+</html>
